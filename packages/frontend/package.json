@@ -35,13 +35,13 @@
     "@astrolib/seo": "1.0.0-beta.8",
     "@caise2027-website/configs": "workspace:*",
     "@caise2027-website/shared": "workspace:*",
-    "@iconify/json": "2.2.563",
+    "@iconify/json": "2.2.564",
     "@playform/compress": "0.2.6",
     "@types/three": "0.187.0",
     "@unocss/astro": "catalog:development",
     "astro": "catalog:development",
     "linkedom": "0.18.15",
-    "marked": "18.3.0",
+    "marked": "18.4.0",
     "tailwind-merge": "3.7.1",
     "unocss": "catalog:development"
   }
