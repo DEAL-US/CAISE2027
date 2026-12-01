@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { readdir, readFile } from 'node:fs/promises';
 import imageSize from 'image-size';
+import { requestWorker, type WorkerReply } from '../request.ts';
 import type { Inputs, WorkerData } from './worker.ts';
 
 let worker: Worker;
@@ -20,7 +21,8 @@ export async function registerInvoicing(target_path: string, seed_folder: string
      * Find possible invoice header images and import them
      */
     const files = await readdir(seed_folder);
-    const possible_file = files.find(name => !name.endsWith('.json') || !name.endsWith('.md'));
+    const possible_file = files.find(name =>
+      !name.startsWith('.') && !name.endsWith('.json') && !name.endsWith('.md'));
     const dimensions = possible_file
       ? imageSize(await readFile(join(seed_folder, possible_file)))
       : undefined;
@@ -59,18 +61,7 @@ export async function registerInvoicing(target_path: string, seed_folder: string
  * @returns - The path to the generated PDF.
  */
 export async function generateOrderInvoice(inputs: Inputs): Promise<string> {
-  return new Promise((resolve) => {
-    worker.postMessage(inputs);
-    worker.once('message', (result) => {
-      const belongs_to_order = result.order_id === inputs.order.id;
+  const { path } = await requestWorker<WorkerReply & { path: string }>(worker, inputs.order.id, inputs);
 
-      if (belongs_to_order) {
-        if (result.success) {
-          resolve(result.path);
-        } else {
-          throw result.error;
-        }
-      }
-    });
-  });
+  return path;
 }
