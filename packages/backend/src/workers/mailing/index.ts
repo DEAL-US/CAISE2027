@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { isNil } from '@caise2027-website/shared/validation';
 import { isDev } from '../../util/logger.ts';
+import { requestWorker } from '../request.ts';
 import type { Inputs } from './worker.ts';
 
 const is_available = Boolean(process.env.SMTP_HOST)
@@ -48,18 +49,5 @@ export async function sendConfirmationEmail(inputs: Inputs): Promise<void> {
     return;
   }
 
-  return new Promise((resolve) => {
-    worker!.postMessage(inputs);
-    worker!.once('message', (result) => {
-      const belongs_to_order = result.order_id === inputs.order_id;
-
-      if (belongs_to_order) {
-        if (result.success) {
-          resolve();
-        } else {
-          throw result.error;
-        }
-      }
-    });
-  });
+  await requestWorker(worker, inputs.order_id, inputs);
 }

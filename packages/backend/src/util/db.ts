@@ -71,18 +71,12 @@ export async function seedDb(itemsPath: string) {
 
 /**
  * Runs closing database operations before finishing the application
- * process.
+ * process. Called from the shutdown handler in app.ts.
  */
-async function onExit() {
+export async function closeDb() {
   await db.$executeRawUnsafe('PRAGMA optimize;');
   await db.$disconnect();
 }
-
-process.on('SIGTERM', () => void onExit());
-process.on('SIGINT', () => void onExit());
-process.on('exit', () => void onExit());
-process.on('unhandledRejection', () => void onExit());
-process.on('uncaughtException', () => void onExit());
 
 // Source: https://sqlite.org/lang_analyze.html
 await db.$executeRawUnsafe('PRAGMA optimize=0x10002;');

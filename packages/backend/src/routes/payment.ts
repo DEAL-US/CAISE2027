@@ -22,14 +22,23 @@ router.post('/payment', defineEventHandler(async (event) => {
     const validation = validateTransactionResponse(body);
 
     if (validation.success && validation.orderId) {
-      await db.order.update({
+      const { count } = await db.order.updateMany({
         data: {
           paid: 'REDSYS'
         },
         where: {
-          id: validation.orderId
+          id: validation.orderId,
+          paid: null
         }
       });
+
+      /**
+       * Redsys may retry a notification: if the order was already paid, acknowledge
+       * it without sending the email or registering the user again.
+       */
+      if (count === 0) {
+        return new Response(null, { status: 208 });
+      }
 
       /**
        * We use void so we return rightaway, but the promise is queued

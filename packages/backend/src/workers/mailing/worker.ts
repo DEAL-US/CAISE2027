@@ -18,7 +18,7 @@ export interface Inputs {
 const transporter = createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT),
-  secure: Boolean(process.env.SMTP_SECURE),
+  secure: ['true', '1', 'yes'].includes(process.env.SMTP_SECURE?.toLowerCase() ?? ''),
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASSWORD

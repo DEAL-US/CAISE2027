@@ -71,6 +71,8 @@ monorepo nature of our structure. An shortcut for copy/paste:
     ```bash
     docker build . -t your/tag -f packages/backend/Dockerfile
     ```
+    When running the container, mount the `seeds` folder at `/app/packages/backend/seeds` and the
+    `data` folder at `/app/packages/backend/data`.
 
 The rest of the files are for `pnpm`, `eslint`, `TypeScript` or other utilities and are not relevant
 for the context of this application.

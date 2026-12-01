@@ -1,16 +1,12 @@
 import { join } from 'node:path';
 import { mkdir } from 'node:fs/promises';
 import { serve } from 'srvx';
-import { seedDb } from './util/db.ts';
-import { isDev } from './util/logger.ts';
+import { closeDb, seedDb } from './util/db.ts';
+import { logger } from './util/logger.ts';
 import { invoices_folder, seed_folder } from './util/index.ts';
 import { registerDynamicModules } from './util/dynamic-modules.ts';
 import registerWorkers from './workers/index.ts';
 import { router } from './router.ts';
-
-if (isDev) {
-  await import('dotenv/config');
-}
 
 /**
  * == DATA FOLDER CREATION ==
@@ -41,23 +37,34 @@ const server = serve({
 });
 
 /**
- * Exit on termination signals, as listhen did. The app registers its own SIGINT/SIGTERM
- * listeners (database cleanup), and its worker threads keep the event loop alive, so
- * without this the process would never exit (e.g. on `docker stop`).
- * In-flight requests get up to 5 seconds to finish.
+ * Single exit path for every shutdown Node can control: termination signals (e.g. `docker stop`)
+ * and unexpected errors. In-flight requests and the database cleanup get up to 5 seconds
+ * in total. The worker threads keep the event loop alive, so the exit must be explicit.
  */
-async function shutdown() {
+async function shutdown(code: number) {
   const timeout = new Promise<void>((resolve) => {
     setTimeout(resolve, 5000).unref();
   });
 
+  const cleanup = async () => {
+    await server.close();
+    await closeDb();
+  };
+
   try {
-    await Promise.race([server.close(), timeout]);
+    await Promise.race([cleanup(), timeout]);
   } finally {
-    process.exit(0);
+    process.exit(code);
   }
 }
 
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
-  process.once(signal, () => void shutdown());
+  process.once(signal, () => void shutdown(0));
+}
+
+for (const event of ['uncaughtException', 'unhandledRejection'] as const) {
+  process.once(event, (error) => {
+    logger.error(`${event}, shutting down:`, error);
+    void shutdown(1);
+  });
 }
