@@ -1,5 +1,5 @@
 import type { Prisma } from '@prisma/client';
-import type { db } from './util/db';
+import type { db } from './util/db.ts';
 
 export interface RedsysMerchantParameters {
   DS_MERCHANT_AMOUNT: string;

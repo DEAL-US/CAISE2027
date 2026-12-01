@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { PrismaClient } from '@prisma/client';
 import { destr } from 'destr';
-import { logger } from './logger';
+import { logger } from './logger.ts';
 
 export const db = new PrismaClient();
 

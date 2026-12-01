@@ -1,8 +1,8 @@
 import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { isNil } from '@caise2027-website/shared/validation';
-import { isDev } from '../../util/logger';
-import type { Inputs } from './worker';
+import { isDev } from '../../util/logger.ts';
+import type { Inputs } from './worker.ts';
 
 const is_available = Boolean(process.env.SMTP_HOST)
   && !isNil(process.env.SMTP_PORT)

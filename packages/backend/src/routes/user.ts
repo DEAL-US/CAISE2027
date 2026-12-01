@@ -1,6 +1,6 @@
 import { defineEventHandler, readBody } from 'h3';
 import { validateUserBody } from '@caise2027-website/shared/validation/data';
-import { router } from '../app.ts';
+import { router } from '../router.ts';
 import { db } from '../util/db.ts';
 import { logger } from '../util/logger.ts';
 

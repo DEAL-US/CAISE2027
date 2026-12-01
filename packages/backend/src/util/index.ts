@@ -1,3 +1,15 @@
+import { join } from 'node:path';
+
+/**
+ * Folder with all the artifacts produced during operation (SQLite database, invoices)
+ */
+export const data_folder = join(import.meta.dirname, '..', '..', 'data');
+export const invoices_folder = join(data_folder, 'invoices');
+/**
+ * Folder with the items.json file used to seed the database and the header image for the invoices
+ */
+export const seed_folder = join(import.meta.dirname, '..', '..', 'seeds');
+
 /***
  * Gets the invoice path for a given target path, email and order_id
  * We can't default the targetPath to the global variable because it's not

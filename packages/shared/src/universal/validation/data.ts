@@ -1,5 +1,5 @@
 import type { OrderPayload, RedsysResponse, SignupPayload } from '@caise2027-website/shared';
-import { isObj, isStr, isNumber } from '.';
+import { isObj, isStr, isNumber } from './index.ts';
 
 /**
  * Validates the user body for creating a new user in the backend

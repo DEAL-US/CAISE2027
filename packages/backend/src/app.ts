@@ -1,11 +1,12 @@
 import { join } from 'node:path';
 import { mkdir } from 'node:fs/promises';
-import { createApp, createRouter, handleCors, sendNoContent } from 'h3';
-import { destr } from 'destr';
+import { serve } from 'srvx';
 import { seedDb } from './util/db.ts';
 import { isDev } from './util/logger.ts';
+import { invoices_folder, seed_folder } from './util/index.ts';
 import { registerDynamicModules } from './util/dynamic-modules.ts';
 import registerWorkers from './workers/index.ts';
+import { router } from './router.ts';
 
 if (isDev) {
   await import('dotenv/config');
@@ -17,8 +18,6 @@ if (isDev) {
  * - The SQLite database
  * - The invoices
  */
-const data_folder = join(import.meta.dirname, '..', 'data');
-export const invoices_folder = join(data_folder, 'invoices');
 await mkdir(invoices_folder, { recursive: true });
 
 /**
@@ -26,35 +25,39 @@ await mkdir(invoices_folder, { recursive: true });
  * This folder contains the items.json file that will be used to seed the database
  * and the header image for the invoices
  */
-const seed_folder = join(import.meta.dirname, '..', 'seeds');
 await seedDb(join(seed_folder, 'items.json'));
 await registerWorkers({
   invoicing: [invoices_folder, seed_folder]
 });
 
 /**
- * export is needed for listhen to work
+ * Registers the routes, processors and hooks
  */
-export const app = createApp({
-  debug: isDev,
-  onError: (_, event) => sendNoContent(event, 500),
-  onRequest: (event) => {
-    handleCors(event, {
-      origin: isDev || Boolean(process.env.ALLOW_ALL_CORS) ? '*' : destr(process.env.CORS_ORIGINS),
-      methods: '*',
-      allowHeaders: '*',
-      credentials: false,
-      maxAge: false
-    });
-  }
-});
-export const router = createRouter({
-  preemptive: true
-});
-export const {
-  processors,
-  preHooks,
-  postHooks
-} = await registerDynamicModules(import.meta.dirname);
+await registerDynamicModules(import.meta.dirname);
 
-app.use(router);
+const server = serve({
+  fetch: request => router.fetch(request),
+  gracefulShutdown: false
+});
+
+/**
+ * Exit on termination signals, as listhen did. The app registers its own SIGINT/SIGTERM
+ * listeners (database cleanup), and its worker threads keep the event loop alive, so
+ * without this the process would never exit (e.g. on `docker stop`).
+ * In-flight requests get up to 5 seconds to finish.
+ */
+async function shutdown() {
+  const timeout = new Promise<void>((resolve) => {
+    setTimeout(resolve, 5000).unref();
+  });
+
+  try {
+    await Promise.race([server.close(), timeout]);
+  } finally {
+    process.exit(0);
+  }
+}
+
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) {
+  process.once(signal, () => void shutdown());
+}
