@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ComponentProps } from 'astro/types';
 import type { Props as AstroSeoProps } from '@astrolib/seo';
 import type { ImageMetadata, MarkdownInstance } from 'astro';
+import type { Except } from 'type-fest';
 import type { Image } from 'astro:assets';
 import type { locations } from '#/data/program/locations';
 
@@ -180,14 +181,14 @@ export interface Textarea extends astroHTML.JSX.TextareaHTMLAttributes {
   rows?: number;
 }
 
-export interface Disclaimer extends BetterOmit<astroHTML.JSX.InputHTMLAttributes, 'type'> {
+export interface Disclaimer extends Except<astroHTML.JSX.InputHTMLAttributes, 'type'> {
   id?: string;
   name?: string;
   label?: string;
 }
 
 // COMPONENTS
-export interface CallToAction extends BetterOmit<HTMLAttributes<'a'>, 'slot'> {
+export interface CallToAction extends Except<HTMLAttributes<'a'>, 'slot'> {
   variant?: 'primary' | 'secondary' | 'tertiary' | 'link' | 'hero';
   text?: string;
   icon?: IconElement;
@@ -201,7 +202,7 @@ export interface ItemGrid {
   classes?: Partial<Classes>;
 }
 
-export type ItemList = BetterOmit<ItemGrid, 'columns'>;
+export type ItemList = Except<ItemGrid, 'columns'>;
 
 export interface Form {
   inputs?: ((Input | Select) & { description?: string })[];
@@ -213,7 +214,7 @@ export interface Form {
 }
 
 // WIDGETS
-export interface Hero extends BetterOmit<Headline, 'classes'>, BetterOmit<Widget, 'isDark' | 'classes'> {
+export interface Hero extends Except<Headline, 'classes'>, Except<Widget, 'isDark' | 'classes'> {
   content?: string;
   /**
    * Secondary heading rendered right below the title, spanning the full
@@ -229,11 +230,11 @@ export interface Timeline {
   classes?: Partial<Classes>;
 }
 
-export interface Pricing extends BetterOmit<Headline, 'classes'>, Widget {
+export interface Pricing extends Except<Headline, 'classes'>, Widget {
   prices?: Price[];
 }
 
-export interface Testimonials extends BetterOmit<Headline, 'classes'>, Widget {
+export interface Testimonials extends Except<Headline, 'classes'>, Widget {
   testimonials?: Testimonial[];
   callToAction?: CallToAction;
 }
@@ -242,14 +243,14 @@ export interface SponsorInfo {
   category: string;
   brands: (ExtendedImageProps & { href?: string; description?: string })[];
 }
-export interface Brands extends BetterOmit<Headline, 'classes'>, Widget {
+export interface Brands extends Except<Headline, 'classes'>, Widget {
   icons?: IconElement[];
   description?: boolean;
   image_footer?: boolean;
   images?: SponsorInfo['brands'];
 }
 
-export interface Features extends BetterOmit<Headline, 'classes'>, Widget {
+export interface Features extends Except<Headline, 'classes'>, Widget {
   image?: ExtendedImageProps;
   video?: Video;
   items?: Item[];
@@ -261,14 +262,14 @@ export interface Features extends BetterOmit<Headline, 'classes'>, Widget {
   isAfterContent?: boolean;
 }
 
-export interface Steps extends BetterOmit<Headline, 'classes'>, Widget {
+export interface Steps extends Except<Headline, 'classes'>, Widget {
   items: Item[];
   callToAction?: string | CallToAction;
   image?: ExtendedImageProps;
   isReversed?: boolean;
 }
 
-export interface Content extends BetterOmit<Headline, 'classes'>, Widget {
+export interface Content extends Except<Headline, 'classes'>, Widget {
   content?: string;
   images?: ExtendedImagePropsWithDescription[];
   items?: Item[];
@@ -278,7 +279,7 @@ export interface Content extends BetterOmit<Headline, 'classes'>, Widget {
   callsToAction?: CallToAction[];
 }
 
-export interface Contact extends BetterOmit<Headline, 'classes'>, Form, Widget {}
+export interface Contact extends Except<Headline, 'classes'>, Form, Widget {}
 
 interface Link {
   text?: string;
