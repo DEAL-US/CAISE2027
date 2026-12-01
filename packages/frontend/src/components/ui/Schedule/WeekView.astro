@@ -98,8 +98,7 @@ const weekDays = getDaysInRange(dateRange.start, dateRange.end);
 
 // Group events by day
 const eventsByDateKey = Object.groupBy(events, event =>
-  `${event.start.getFullYear()}-${event.start.getMonth()}-${event.start.getDate()}`
-);
+  `${event.start.getFullYear()}-${event.start.getMonth()}-${event.start.getDate()}`);
 const eventsByDay = weekDays.map((day) => {
   const dayKey = `${day.getFullYear()}-${day.getMonth()}-${day.getDate()}` as `${number}-${number}-${number}`;
 

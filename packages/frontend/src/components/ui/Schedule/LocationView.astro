@@ -28,8 +28,7 @@ const getLocation = (location: TScheduleEvent['location']) => isObj(location)
 // Group events by day
 const eventsByLocation = Object.groupBy(events, event => isNil(event.location)
   ? 'undefined'
-  : getLocation(event.location)
-);
+  : getLocation(event.location));
 
 const hours = getHours(events);
 ---

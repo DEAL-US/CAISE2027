@@ -27,8 +27,7 @@ const packagePaths = (() => {
   const packageJsonPaths = new Set(
     workspaceManifest
       ? getWorkspacePackagePatterns(workspaceManifest).flatMap(packagePattern =>
-          globSync(join(monorepoRoot, packagePattern, 'package.json'))
-        )
+          globSync(join(monorepoRoot, packagePattern, 'package.json')))
       : []
   );
 

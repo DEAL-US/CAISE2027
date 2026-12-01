@@ -28,7 +28,8 @@ router.post(
         db.user.findUnique({
           where: {
             email: body.email
-          }, select: {
+          },
+          select: {
             id: true,
             name: true
           }
@@ -181,8 +182,7 @@ router.get(
         ${product_name_grouping
             .entries()
             .map(([product, count]) =>
-              `<p><b>Por producto '${product}':</b> ${count}</p>`
-            )
+              `<p><b>Por producto '${product}':</b> ${count}</p>`)
             .toArray()
             .join('\n')
         }
@@ -190,8 +190,7 @@ router.get(
         ${discount_grouping
             .entries()
             .map(([discount, count]) =>
-              `<p><b>Por descuentos '${discount}':</b> ${count}</p>`
-            )
+              `<p><b>Por descuentos '${discount}':</b> ${count}</p>`)
             .toArray()
             .join('\n')
         }
@@ -262,8 +261,7 @@ router.get(
         ${product_name_grouping
             .entries()
             .map(([product, count]) =>
-              `<p><b>Por producto '${product}':</b> ${count}</p>`
-            )
+              `<p><b>Por producto '${product}':</b> ${count}</p>`)
             .toArray()
             .join('\n')
         }
@@ -271,8 +269,7 @@ router.get(
         ${discount_grouping
             .entries()
             .map(([discount, count]) =>
-              `<p><b>Por descuentos '${discount}':</b> ${count}</p>`
-            )
+              `<p><b>Por descuentos '${discount}':</b> ${count}</p>`)
             .toArray()
             .join('\n')
         }

@@ -9,12 +9,12 @@ import { isNil } from '@caise2027-website/shared/validation';
  */
 export function generateTableMarkup(
   { name = 'Table', description, rows, colors = {} }:
-  {
-    name?: string;
-    description?: string;
-    rows: Record<string, unknown>[];
-    colors?: Record<number, string>;
-  } = { rows: [], colors: {} }
+    {
+      name?: string;
+      description?: string;
+      rows: Record<string, unknown>[];
+      colors?: Record<number, string>;
+    } = { rows: [], colors: {} }
 ) {
   const keys = new Set<string>();
 

@@ -181,13 +181,11 @@ const vue_config = defineConfig([
       'vue/multi-word-component-names': 'off',
       'vue/require-default-prop': 'off',
       'vue/eqeqeq': eqeqeqConfig,
-      'vue/block-lang': ['error',
-        {
-          script: {
-            lang: 'ts'
-          }
+      'vue/block-lang': ['error', {
+        script: {
+          lang: 'ts'
         }
-      ],
+      }],
       'vue/define-props-destructuring': 'error'
     }
   }
@@ -203,8 +201,10 @@ export function getTSVueConfig(enableVue = true, tsconfigRootDir = import.meta.d
   const result = [
     ...(enableVue ? vue_config : []),
     ...common().map(conf => ({
-      ...conf, files: enableVue ? vueAndTsFiles : tsFiles
-    }))];
+      ...conf,
+      files: enableVue ? vueAndTsFiles : tsFiles
+    }))
+  ];
 
   const langOptions = {
     ecmaVersion: 2024,

@@ -18,7 +18,7 @@ const { class: className = '' } = Astro.props;
     </h2>
     <ul class="flex-1 overflow-y-auto">
       {sortedNews.map(({ date, text, href }) => (
-        <li class="py-2 border-b border-gray-200 flex gap-3 items-start last:border-b-0 dark:border-slate-700">
+        <li class="py-2 border-b border-gray-200 flex gap-3 items-start dark:border-slate-700 last:border-b-0">
           <span class="i-tabler:check text-brand-blue mt-0.5 shrink-0 h-5 w-5 dark:text-blue-300" aria-hidden="true" />
           <p>
             <time datetime={date} class="text-muted font-medium dark:text-slate-400">{formatNewsDate(date)}:</time>

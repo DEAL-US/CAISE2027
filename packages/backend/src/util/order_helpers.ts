@@ -89,13 +89,13 @@ export function createOrderPage(
       ...order,
       'Recibo': order.paid ? `<a href="/order/show/download/${email}/${order_id}">Descargar</a>` : undefined,
       'Marcar como pagado':
-          !order.paid
-            ? `
+        !order.paid
+          ? `
               <form action="/payment/manual/${order_id}" onsubmit="event.preventDefault(); fetch(this.action, { method: 'POST' }).then(() => location.reload());">
                 <button type="submit">Marcar</button>
               </form>
             `
-            : undefined
+          : undefined
     });
   }
 

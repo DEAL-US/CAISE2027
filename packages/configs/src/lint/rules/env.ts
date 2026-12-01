@@ -31,8 +31,7 @@ export function getNodeFiles(files = ['*.config.*', 'scripts/**/*.ts']) {
       'import-x/no-nodejs-modules': 'off',
       'unicorn/no-process-exit': 'off'
     }
-  }
-  ]);
+  }]);
 }
 
 /**

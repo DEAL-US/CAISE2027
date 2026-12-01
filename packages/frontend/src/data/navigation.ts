@@ -11,8 +11,7 @@ const calls = () => posts
     ({
       text: post.frontmatter.menuTitle ?? post.frontmatter.title,
       href: getPermalink(post.url)
-    })
-  );
+    }));
 
 interface HeaderData {
   links?: MenuLink[];

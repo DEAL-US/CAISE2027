@@ -100,8 +100,7 @@ function decodeBase64(data: string) {
  * @returns - Base64 encoded JSON
  */
 function decodeRedsysResponse(data: string) {
-  return destr<RedsysResponseMerchantParametersDecoded>
-  (decodeURIComponent(decodeBase64(data)));
+  return destr<RedsysResponseMerchantParametersDecoded>(decodeURIComponent(decodeBase64(data)));
 }
 
 /**
