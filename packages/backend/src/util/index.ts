@@ -6,6 +6,11 @@ import { join } from 'node:path';
 export const data_folder = join(import.meta.dirname, '..', '..', 'data');
 export const invoices_folder = join(data_folder, 'invoices');
 /**
+ * SQLite database. Used both by the runtime client (driver adapter) and by the
+ * Prisma CLI (prisma.config.ts), so it's defined once here.
+ */
+export const db_path = join(data_folder, 'db.sqlite3');
+/**
  * Folder with the items.json file used to seed the database and the header image for the invoices
  */
 export const seed_folder = join(import.meta.dirname, '..', '..', 'seeds');

@@ -1,4 +1,5 @@
 import { defineConfig } from 'prisma/config';
+import { db_path } from './src/util/index.ts';
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
@@ -6,6 +7,6 @@ export default defineConfig({
     path: 'prisma/migrations'
   },
   datasource: {
-    url: 'data/db.sqlite3'
+    url: `file:${db_path}`
   }
 });

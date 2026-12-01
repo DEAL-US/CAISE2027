@@ -67,7 +67,7 @@ view full_order_details {
   user_institution            String?         @map("User institution")
   user_notes                  String?         @map("Order notes")
   product_name                String          @map("Product name")
-  paid                        String?
+  paid                        String?         @map("Paid")
   price_paid_with_discounts   Float           @map("Price paid (with discounts)")
   applied_discounts           String?         @map("Applied Discounts")
   created_at                  DateTime        @map("Created at")
@@ -82,7 +82,7 @@ view unique_full_order_details {
   user_institution            String?         @map("User institution")
   user_notes                  String?         @map("Order notes")
   product_name                String          @map("Product name")
-  paid                        String?
+  paid                        String?         @map("Paid")
   price_paid_with_discounts   Float           @map("Price paid (with discounts)")
   applied_discounts           String?         @map("Applied Discounts")
   created_at                  DateTime        @map("Created at")

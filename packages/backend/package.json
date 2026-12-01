@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@caise2027-website/shared": "workspace:*",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
     "@prisma/client": "7.10.1",
     "consola": "3.4.2",
     "destr": "2.0.5",
