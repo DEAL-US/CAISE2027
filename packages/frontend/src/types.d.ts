@@ -1,23 +1,18 @@
-import type { HTMLAttributes, ComponentProps } from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 import type { Props as AstroSeoProps } from '@astrolib/seo';
 import type { ImageMetadata, MarkdownInstance } from 'astro';
-import type { Except } from 'type-fest';
-import type { Image } from 'astro:assets';
+import type { DistributedOmit, Except } from 'type-fest';
+import type { Image, LocalImageProps, RemoteImageProps } from 'astro:assets';
 import type { locations } from '#/data/program/locations';
 
 export type AstroComponent = typeof Image;
 export type IconElement = `i-${string}:${string}`;
-// These are some hacks to get this type working properly:
-// https://github.com/withastro/astro/issues/10912
-// https://github.com/withastro/astro/issues/10780
-type MakeOptional<T, K extends keyof T> = {
-  [P in keyof T as P extends K ? P : never]?: T[P];
-} & {
-  [P in keyof T as P extends K ? never : P]: T[P];
-};
-type SkippedProps = 'width' | 'height' | 'inferSize';
-type ImageComponentProps = Omit<ComponentProps<AstroComponent>, 'slot' | 'children'>;
-type ExtendedImageProps = MakeOptional<ImageComponentProps, SkippedProps>;
+/**
+ * Props accepted by Astro's `<Image>`, minus `slot`, which makes no sense to store as data.
+ * `DistributedOmit` keeps Astro's local/remote union intact, so local images keep their optional
+ * `width`/`height` and remote (string `src`) images still need either both or `inferSize`.
+ */
+type ExtendedImageProps = DistributedOmit<LocalImageProps | RemoteImageProps, 'slot'>;
 type ExtendedImagePropsWithDescription = ExtendedImageProps & { description?: boolean | string };
 
 interface Classes {

@@ -77,18 +77,16 @@ const {
       {
         images && images.length && (
           <div aria-hidden="true" class="mt-10 md:mt-0 md:basis-1/2">
-            {images.map(i => (
+            {images.map(({ description, ...i }) => (
               <div class="m-auto max-w-4xl relative">
-                {/* @ts-expect-error - Track https://github.com/withastro/astro/issues/10780 */}
                 <Image
                   class={`mx-auto rounded-lg w-full shadow-lg ${classes?.images ?? ''}`}
                   height={500}
                   sizes="(max-width: 768px) 100vw, 432px"
                   {...i}
-                  description={undefined}
                 />
                 <p class="py-2 text-center">
-                  {i.description === true ? i.alt : isStr(i.description) ? i.description : ''}
+                  {description === true ? i.alt : isStr(description) ? description : ''}
                 </p>
               </div>
             ))}
