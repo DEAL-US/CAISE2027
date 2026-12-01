@@ -1,9 +1,22 @@
 import { readFile } from 'node:fs/promises';
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { PrismaClient } from '@prisma/client';
 import { destr } from 'destr';
 import { logger } from './logger.ts';
+import { db_path } from './index.ts';
 
-export const db = new PrismaClient();
+/**
+ * Prisma 7 requires a driver adapter (the runtime client doesn't read prisma.config.ts).
+ *
+ * Prisma 6 stored DateTime values as unix epoch milliseconds, so keep doing that
+ * for consistency with the existing data (the adapter defaults to ISO 8601 text).
+ */
+const adapter = new PrismaBetterSqlite3(
+  { url: db_path },
+  { timestampFormat: 'unixepoch-ms' }
+);
+
+export const db = new PrismaClient({ adapter });
 
 /**
  * Seeds the DB with the initial data from the seed JSON file
