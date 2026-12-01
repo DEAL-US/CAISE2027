@@ -1,7 +1,7 @@
 import { createCipheriv, createHmac } from 'node:crypto';
 import type { TPVOperation, RedsysResponse } from '@caise2027-website/shared';
 import { destr } from 'destr';
-import { isDev } from './util/logger';
+import { isDev } from './util/logger.ts';
 import type { RedsysMerchantParameters, RedsysResponseMerchantParametersDecoded } from '#/types';
 
 /**

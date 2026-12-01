@@ -17,15 +17,23 @@ async function safeImport(modulePath: string) {
   }
 }
 
+export type Processor = (req_body: OrderPayload) => Promisable<boolean>;
+export type PreHook = (order: OrderCreatePayload, body: OrderPayload) => Promisable<void>;
+export type PostHook = (full_order: OrderWithRelations) => Promisable<void>;
+
+/**
+ * Filled by registerDynamicModules()
+ */
+export const processors = new Map<number, Processor>();
+export const preHooks: PreHook[] = [];
+export const postHooks: PostHook[] = [];
+
 /**
  * Register the different routes and processor modules dynamically
  * @param startPath - The base path to start looking
  */
 export async function registerDynamicModules(startPath: string) {
   const promises = [];
-  const processors = new Map<number, (req_body: OrderPayload) => Promisable<boolean>>();
-  const preHooks: ((order: OrderCreatePayload, body: OrderPayload) => Promisable<void>)[] = [];
-  const postHooks: ((full_order: OrderWithRelations) => Promisable<void>)[] = [];
 
   for await (const module of glob(join(startPath, './routes/**/*.{ts,js}'))) {
     promises.push(safeImport(module));
@@ -67,10 +75,4 @@ export async function registerDynamicModules(startPath: string) {
   }
 
   await Promise.all(promises);
-
-  return {
-    processors,
-    preHooks,
-    postHooks
-  };
 }

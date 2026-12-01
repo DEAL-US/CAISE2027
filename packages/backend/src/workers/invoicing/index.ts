@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { readdir, readFile } from 'node:fs/promises';
 import imageSize from 'image-size';
-import type { Inputs, WorkerData } from './worker';
+import type { Inputs, WorkerData } from './worker.ts';
 
 let worker: Worker;
 let is_registered = false;

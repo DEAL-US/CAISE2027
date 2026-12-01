@@ -10,10 +10,10 @@ TypeScript and JavaScript ESM (not CommonJS!) modules are supported.
 This folder contains the logic that get executed when
 the server receives requests (also known as "route handlers").
 
-Your file must import `router` from `app.ts`, like this:
+Your file must import `router` from `router.ts`, like this:
 
 ```typescript
-import { router } from '../app.ts';
+import { router } from '../router.ts';
 
 router.get('/',
     // This handler gets executed for GET requests at /
@@ -28,4 +28,4 @@ router.post('/test',
 // The rest of the custom handlers you want to register
 ```
 
-See https://h3.unjs.io/guide/router for more information
+See https://h3.dev/guide/basics/routing for more information

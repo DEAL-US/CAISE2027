@@ -1,7 +1,7 @@
 import { stat } from 'node:fs/promises';
 import type { full_order_details } from '@prisma/client';
-import { processors } from '../app.ts';
 import { generateTableMarkup } from '../util/listing.ts';
+import { processors } from './dynamic-modules.ts';
 import { db } from './db.ts';
 import type { OrderCreatePayload, OrderWithRelations } from '#/types';
 

@@ -9,10 +9,10 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
     "prisma:create-migration": "prisma migrate dev",
-    "start": "corepack pnpm prisma && corepack pnpm listhen:dev",
-    "prod": "corepack pnpm prisma && corepack pnpm listhen:prod",
-    "listhen:dev": "DEV=1 listhen -w ./src/app.ts",
-    "listhen:prod": "listhen --public --qr false ./src/app.ts",
+    "start": "corepack pnpm prisma && corepack pnpm server:dev",
+    "prod": "corepack pnpm prisma && corepack pnpm server:prod",
+    "server:dev": "DEV=1 node --watch --env-file-if-exists=.env ./src/app.ts",
+    "server:prod": "node ./src/app.ts",
     "check": "corepack pnpm check:types",
     "check:types": "corepack pnpm prisma:generate && tsc",
     "lint": "corepack pnpm prisma:generate && eslint .",
@@ -31,9 +31,9 @@
     "destr": "2.0.5",
     "h3": "2.0.8",
     "image-size": "2.3.0",
-    "listhen": "1.10.1",
     "microinvoice": "2.0.3",
     "nodemailer": "10.6.2",
-    "prisma": "7.10.1"
+    "prisma": "7.10.1",
+    "srvx": "1.0.8"
   }
 }

@@ -1,12 +1,14 @@
 import { createReadStream } from 'node:fs';
+import { Readable } from 'node:stream';
 import type { TPVOperation } from '@caise2027-website/shared';
-import { defineEventHandler, readBody } from 'h3';
+import { defineEventHandler, getRouterParam, readBody } from 'h3';
 import { validateOrderBody } from '@caise2027-website/shared/validation/data';
 import { db } from '../util/db.ts';
 import { logger } from '../util/logger.ts';
-import { invoices_folder, router, preHooks, postHooks } from '../app.ts';
+import { router } from '../router.ts';
+import { preHooks, postHooks } from '../util/dynamic-modules.ts';
 import { generateOrderId, getBaseMerchantParameters, getTPVOperationData } from '../redsys.ts';
-import { getInvoicePath } from '../util';
+import { getInvoicePath, invoices_folder } from '../util/index.ts';
 import { isFile, createOrderAndDiscounts, createOrderPage, getFullOrder } from '../util/order_helpers.ts';
 import type { OrderCreatePayload } from '#/types';
 
@@ -284,14 +286,14 @@ router.get(
 router.get(
   '/order/show/download/:email/:order_id',
   defineEventHandler(async (event) => {
-    const order_id = decodeURIComponent(event.context.params?.order_id ?? '');
-    const email = decodeURIComponent(event.context.params?.email ?? '');
+    const order_id = getRouterParam(event, 'order_id', { decode: true }) ?? '';
+    const email = getRouterParam(event, 'email', { decode: true }) ?? '';
     const path = getInvoicePath(invoices_folder, email, order_id);
 
     if (!order_id || !email || !(await isFile(path))) {
       return new Response(null, { status: 400 });
     } else {
-      const fileStream = createReadStream(path);
+      const fileStream = Readable.toWeb(createReadStream(path)) as ReadableStream;
 
       return new Response(fileStream, {
         headers: {

@@ -1,6 +1,7 @@
-import { defineEventHandler, readBody } from 'h3';
+import { defineEventHandler, getRouterParam, readBody } from 'h3';
 import { validateRedsysResponse } from '@caise2027-website/shared/validation/data';
-import { postHooks, router } from '../app.ts';
+import { router } from '../router.ts';
+import { postHooks } from '../util/dynamic-modules.ts';
 import { validateTransactionResponse } from '../redsys.ts';
 import { db } from '../util/db.ts';
 import { getFullOrder } from '../util/order_helpers.ts';
@@ -58,7 +59,7 @@ router.post('/payment', defineEventHandler(async (event) => {
  * @see ../../README.md
  */
 router.post('/payment/manual/:order_id', defineEventHandler(async (event) => {
-  const order_id = decodeURIComponent(event.context.params?.order_id ?? '');
+  const order_id = getRouterParam(event, 'order_id', { decode: true }) ?? '';
   if (!order_id) {
     return new Response(null, { status: 400 });
   } else {

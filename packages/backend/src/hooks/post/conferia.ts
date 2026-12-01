@@ -1,4 +1,4 @@
-import { isDev, logger } from '../../util/logger';
+import { isDev, logger } from '../../util/logger.ts';
 import type { OrderWithRelations } from '#/types';
 
 interface Inputs {
