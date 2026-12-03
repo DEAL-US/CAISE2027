@@ -32,7 +32,7 @@
     "h3": "2.0.8",
     "image-size": "2.3.0",
     "microinvoice": "2.0.3",
-    "nodemailer": "10.6.2",
+    "nodemailer": "10.6.3",
     "prisma": "7.10.1",
     "srvx": "1.0.8"
   }
