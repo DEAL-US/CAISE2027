@@ -1,7 +1,7 @@
 // import { program_name_to_uri, program_overviews } from '#/data/program';
 import type { CallForPapers, CallToAction, MenuLink } from '#/types';
 import type { Props as FooterProps } from '#/components/widgets/Footer.astro';
-import { getAsset, getPermalink, trimSlash } from '#/utils/permalinks';
+import { getPermalink, trimSlash } from '#/utils/permalinks';
 
 const matches = import.meta.glob('../pages/calls/*.mdx', { eager: true });
 const posts = Object.values(matches) as CallForPapers[];
@@ -367,8 +367,7 @@ export const getFooterData = (): FooterData => ({
     { text: 'T&Cs', href: getPermalink('/terms/registration') },
     { text: 'Privacy', href: getPermalink('/terms/privacy') },
     // Handled by `CookieBanner`, which reopens the banner instead of navigating
-    { text: 'Cookies', href: '#cookie-settings' },
-    { text: 'Sitemap', href: getAsset('/sitemap-index.xml') }
+    { text: 'Cookies', href: '#cookie-settings' }
   ],
   socialLinks: [
     { ariaLabel: 'X', icon: 'i-tabler:brand-x', href: 'https://x.com/CAiSEConf' }
