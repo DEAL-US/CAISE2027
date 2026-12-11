@@ -14,6 +14,11 @@ export interface NewsItem {
  */
 const news: NewsItem[] = [
   {
+    date: '2026-12-11',
+    text: 'The call for Doctoral Consortium papers is now available',
+    href: getPermalink('/calls/doctoral-consortium')
+  },
+  {
     date: '2026-11-23',
     text: 'The call for PhD Award applications is now available',
     href: getPermalink('/calls/phd-award')
