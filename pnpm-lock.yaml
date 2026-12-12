@@ -201,7 +201,7 @@ importers:
     devDependencies:
       '@eslint/config-inspector':
         specifier: 3.5.0
-        version: 3.5.0(crossws@0.4.17)(eslint@10.16.0)(srvx@1.0.8)
+        version: 3.5.0(crossws@0.4.17)(eslint@10.16.0)(srvx@1.0.10)
       '@iconify/json':
         specifier: 2.2.564
         version: 2.2.564
@@ -245,8 +245,8 @@ importers:
         specifier: 2.0.5
         version: 2.0.5
       h3:
-        specifier: 2.0.8
-        version: 2.0.8(crossws@0.4.17)
+        specifier: 2.1.0
+        version: 2.1.0(crossws@0.4.17)
       image-size:
         specifier: 2.3.0
         version: 2.3.0
@@ -254,14 +254,14 @@ importers:
         specifier: 2.0.3
         version: 2.0.3
       nodemailer:
-        specifier: 10.6.2
-        version: 10.6.2
+        specifier: 10.6.6
+        version: 10.6.6
       prisma:
         specifier: 7.10.1
         version: 7.10.1(@types/node@26.6.11)(@types/react@19.3.3)(better-sqlite3@12.11.1)(magicast@0.5.5)(react-dom@19.3.1)(react@19.3.1)(typescript@6.0.3)
       srvx:
-        specifier: 1.0.8
-        version: 1.0.8
+        specifier: 1.0.10
+        version: 1.0.10
     devDependencies:
       '@caise2027-website/configs':
         specifier: workspace:*
@@ -328,7 +328,7 @@ importers:
         version: 8.74.0(eslint@10.16.0)(typescript@6.0.3)
       unocss:
         specifier: catalog:development
-        version: 66.13.0(@devframes/agentic@1.4.0)(@oxc-project/types@0.160.0)(@unocss/astro@66.13.0)(cac@7.1.1)(rolldown@1.3.4)(srvx@1.0.8)(vite@8.4.0)
+        version: 66.13.0(@devframes/agentic@1.4.0)(@oxc-project/types@0.160.0)(@unocss/astro@66.13.0)(cac@7.1.1)(rolldown@1.3.4)(srvx@1.0.10)(vite@8.4.0)
       vue-eslint-parser:
         specifier: 10.4.2
         version: 10.4.2(eslint@10.16.0)
@@ -345,8 +345,8 @@ importers:
         specifier: workspace:*
         version: link:.
       '@fontsource-variable/inter':
-        specifier: 5.3.0
-        version: 5.3.0
+        specifier: 5.3.1
+        version: 5.3.1
       three:
         specifier: 0.187.0
         version: 0.187.0
@@ -389,7 +389,7 @@ importers:
         version: 0.187.0
       '@unocss/astro':
         specifier: catalog:development
-        version: 66.13.0(@devframes/agentic@1.4.0)(astro@7.4.13)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)
+        version: 66.13.0(@devframes/agentic@1.4.0)(astro@7.4.13)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)
       astro:
         specifier: catalog:development
         version: 7.4.13(@astrojs/markdown-remark@7.3.10)(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
@@ -404,7 +404,7 @@ importers:
         version: 3.7.1
       unocss:
         specifier: catalog:development
-        version: 66.13.0(@devframes/agentic@1.4.0)(@oxc-project/types@0.160.0)(@unocss/astro@66.13.0)(cac@7.1.1)(rolldown@1.3.4)(srvx@1.0.8)(vite@8.4.0)
+        version: 66.13.0(@devframes/agentic@1.4.0)(@oxc-project/types@0.160.0)(@unocss/astro@66.13.0)(cac@7.1.1)(rolldown@1.3.4)(srvx@1.0.10)(vite@8.4.0)
 
   packages/shared:
     devDependencies:
@@ -866,8 +866,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==, tarball: https://registry.npmjs.org/@eslint/plugin-kit/-/plugin-kit-0.7.3.tgz}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource-variable/inter@5.3.0':
-    resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==, tarball: https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.0.tgz}
+  '@fontsource-variable/inter@5.3.1':
+    resolution: {integrity: sha512-McJ04rv2/XRd98ijTMKdCTKTDn3DLEiKQ3ZwZ2/DZ+SZPLDVyBkmECYEOV322SwIljiiUzis+IZ6NxZ7+bUPQQ==, tarball: https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.1.tgz}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==, tarball: https://registry.npmjs.org/@humanfs/core/-/core-0.19.2.tgz}
@@ -3211,8 +3211,8 @@ packages:
   h3@1.15.11:
     resolution: {integrity: sha512-L3THSe2MPeBwgIZVSH5zLdBBU90TOxarvhK9d04IDY2AmVS8j2Jz2LIWtwsGOU3lu2I5jCN7FNvVfY2+XyF+mg==, tarball: https://registry.npmjs.org/h3/-/h3-1.15.11.tgz}
 
-  h3@2.0.8:
-    resolution: {integrity: sha512-ENuKlF9kC6E6PrvY1PUyE0qkrnnPTIt2/v48uyEEfTVfgoiqBCE0uwwf++2XrWwT1gxjQBDLQ8PAsmZVniKvTw==, tarball: https://registry.npmjs.org/h3/-/h3-2.0.8.tgz}
+  h3@2.1.0:
+    resolution: {integrity: sha512-wyJkpg7aRVmuGetgeHUGzhY69EcF1uyhj8PnOrputSrIdWEiwKL5eGz7ZwaiqhyC0BW/0bQ5bsWGsOZssswbiw==, tarball: https://registry.npmjs.org/h3/-/h3-2.1.0.tgz}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -3949,8 +3949,8 @@ packages:
     resolution: {integrity: sha512-uSMWN9/XtWzxaE0d9ZNHe00Hda6028AXH3WRjTsK71neiPCSeL5nGSD9MXTQX/6Qx0k7Op1AyyinmIUw9fBzrg==, tarball: https://registry.npmjs.org/node-releases/-/node-releases-2.0.66.tgz}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.2:
-    resolution: {integrity: sha512-YZFYjE+wUnu1/lCmB/maoHrU2S1WEsHX+1+91CBX4YCEuvr+Gh/ZJ0GWlaaUJ0iMfzKwYEBXfOK4YO5QLEbRMw==, tarball: https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.2.tgz}
+  nodemailer@10.6.6:
+    resolution: {integrity: sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==, tarball: https://registry.npmjs.org/nodemailer/-/nodemailer-10.6.6.tgz}
     engines: {node: '>=20.0.0'}
 
   normalize-path@3.0.0:
@@ -4547,8 +4547,8 @@ packages:
     resolution: {integrity: sha512-NEyIQEAoIx5y2g5dsNvGdiVGpZce6PlGKusOF4dEYEZhZCLNrrKTBOFdUBLufCiun7mXwgyUd65jwsj1NRHBDg==, tarball: https://registry.npmjs.org/sql-escaper/-/sql-escaper-1.10.1.tgz}
     engines: {bun: '>=1.0.0', deno: '>=2.0.0', node: '>=12.0.0'}
 
-  srvx@1.0.8:
-    resolution: {integrity: sha512-ngFS/J6St4PJfHRHGjr78xkPPtbyXtdMOLNE4x/XZunEK3OhV7aGUWMHf9WTUEy6wm1U0W4okkd82ZFFWRVQTw==, tarball: https://registry.npmjs.org/srvx/-/srvx-1.0.8.tgz}
+  srvx@1.0.10:
+    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==, tarball: https://registry.npmjs.org/srvx/-/srvx-1.0.10.tgz}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -5532,8 +5532,8 @@ snapshots:
     dependencies:
       '@modelcontextprotocol/client': 2.4.0
       '@modelcontextprotocol/server': 2.4.0
-      devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)
-      h3: 2.0.8(crossws@0.4.17)
+      devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)
+      h3: 2.1.0(crossws@0.4.17)
       pathe: 2.0.3
     transitivePeerDependencies:
       - crossws
@@ -5695,13 +5695,13 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
 
-  '@eslint/config-inspector@3.5.0(crossws@0.4.17)(eslint@10.16.0)(srvx@1.0.8)':
+  '@eslint/config-inspector@3.5.0(crossws@0.4.17)(eslint@10.16.0)(srvx@1.0.10)':
     dependencies:
       '@devframes/agentic': 1.4.0(crossws@0.4.17)(devframe@1.4.0)
       ansis: 4.5.0
       cac: 7.1.1
       chokidar: 5.0.0
-      devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)
       eslint: 10.16.0(jiti@2.7.0)
       jiti: 2.7.0
       tinyglobby: 0.2.17
@@ -5725,7 +5725,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource-variable/inter@5.3.0': {}
+  '@fontsource-variable/inter@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -6661,11 +6661,11 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@unocss/astro@66.13.0(@devframes/agentic@1.4.0)(astro@7.4.13)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)':
+  '@unocss/astro@66.13.0(@devframes/agentic@1.4.0)(astro@7.4.13)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)':
     dependencies:
       '@unocss/core': 66.13.0
       '@unocss/reset': 66.13.0
-      '@unocss/vite': 66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)
+      '@unocss/vite': 66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)
       astro: 7.4.13(@astrojs/markdown-remark@7.3.10)(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
     optionalDependencies:
       vite: 8.4.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
@@ -6737,7 +6737,7 @@ snapshots:
     dependencies:
       '@unocss/core': 66.13.0
 
-  '@unocss/inspector@66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)':
+  '@unocss/inspector@66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@unocss/autocomplete': 66.13.0
@@ -6745,7 +6745,7 @@ snapshots:
       '@unocss/core': 66.13.0
       '@unocss/preset-mini': 66.13.0
       '@unocss/rule-utils': 66.13.0
-      devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)
+      devframe: 1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)
       magic-string: 1.4.5
       tinyglobby: 0.2.17
       unplugin-utils: 0.3.2
@@ -6855,12 +6855,12 @@ snapshots:
     dependencies:
       '@unocss/core': 66.13.0
 
-  '@unocss/vite@66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)':
+  '@unocss/vite@66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)':
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@unocss/config': 66.13.0
       '@unocss/core': 66.13.0
-      '@unocss/inspector': 66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)
+      '@unocss/inspector': 66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)
       chokidar: 5.0.0
       magic-string: 1.4.5
       pathe: 2.0.3
@@ -7461,9 +7461,9 @@ snapshots:
     dependencies:
       uncrypto: 0.1.3
 
-  crossws@0.4.17(srvx@1.0.8):
+  crossws@0.4.17(srvx@1.0.10):
     optionalDependencies:
-      srvx: 1.0.8
+      srvx: 1.0.10
 
   crypto-js@4.2.0: {}
 
@@ -7618,10 +7618,10 @@ snapshots:
 
   devalue@6.0.4: {}
 
-  devframe@1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8):
+  devframe@1.4.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10):
     dependencies:
-      crossws: 0.4.17(srvx@1.0.8)
-      h3: 2.0.8(crossws@0.4.17)
+      crossws: 0.4.17(srvx@1.0.10)
+      h3: 2.1.0(crossws@0.4.17)
       nostics: 1.4.0
       pathe: 2.0.3
     optionalDependencies:
@@ -8227,12 +8227,12 @@ snapshots:
       ufo: 1.6.4
       uncrypto: 0.1.3
 
-  h3@2.0.8(crossws@0.4.17):
+  h3@2.1.0(crossws@0.4.17):
     dependencies:
       rou3: 1.0.0
-      srvx: 1.0.8
+      srvx: 1.0.10
     optionalDependencies:
-      crossws: 0.4.17(srvx@1.0.8)
+      crossws: 0.4.17(srvx@1.0.10)
 
   has-bigints@1.1.0: {}
 
@@ -9230,7 +9230,7 @@ snapshots:
 
   node-releases@2.0.66: {}
 
-  nodemailer@10.6.2: {}
+  nodemailer@10.6.6: {}
 
   normalize-path@3.0.0: {}
 
@@ -9984,7 +9984,7 @@ snapshots:
 
   sql-escaper@1.10.1: {}
 
-  srvx@1.0.8: {}
+  srvx@1.0.10: {}
 
   stable-hash-x@0.2.0: {}
 
@@ -10255,7 +10255,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  unocss@66.13.0(@devframes/agentic@1.4.0)(@oxc-project/types@0.160.0)(@unocss/astro@66.13.0)(cac@7.1.1)(rolldown@1.3.4)(srvx@1.0.8)(vite@8.4.0):
+  unocss@66.13.0(@devframes/agentic@1.4.0)(@oxc-project/types@0.160.0)(@unocss/astro@66.13.0)(cac@7.1.1)(rolldown@1.3.4)(srvx@1.0.10)(vite@8.4.0):
     dependencies:
       '@unocss/cli': 66.13.0
       '@unocss/core': 66.13.0
@@ -10274,9 +10274,9 @@ snapshots:
       '@unocss/transformer-compile-class': 66.13.0
       '@unocss/transformer-directives': 66.13.0
       '@unocss/transformer-variant-group': 66.13.0
-      '@unocss/vite': 66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)
+      '@unocss/vite': 66.13.0(@devframes/agentic@1.4.0)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)
     optionalDependencies:
-      '@unocss/astro': 66.13.0(@devframes/agentic@1.4.0)(astro@7.4.13)(cac@7.1.1)(srvx@1.0.8)(vite@8.4.0)
+      '@unocss/astro': 66.13.0(@devframes/agentic@1.4.0)(astro@7.4.13)(cac@7.1.1)(srvx@1.0.10)(vite@8.4.0)
     transitivePeerDependencies:
       - '@devframes/agentic'
       - '@oxc-project/types'

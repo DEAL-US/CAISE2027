@@ -29,11 +29,11 @@
     "@prisma/client": "7.10.1",
     "consola": "3.4.2",
     "destr": "2.0.5",
-    "h3": "2.0.8",
+    "h3": "2.1.0",
     "image-size": "2.3.0",
     "microinvoice": "2.0.3",
-    "nodemailer": "10.6.2",
+    "nodemailer": "10.6.6",
     "prisma": "7.10.1",
-    "srvx": "1.0.8"
+    "srvx": "1.0.10"
   }
 }
