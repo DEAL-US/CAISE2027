@@ -11,7 +11,7 @@
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "postCreateCommand": {
-    "npm": "corepack pnpm ci",
+    "npm": "sudo npm install -g corepack && corepack pnpm ci",
     "unshallow": "git fetch --unshallow || true"
   },
   "postAttachCommand": {
