@@ -41,7 +41,7 @@
     "@unocss/astro": "catalog:development",
     "astro": "catalog:development",
     "linkedom": "0.18.15",
-    "marked": "18.4.1",
+    "marked": "18.4.2",
     "tailwind-merge": "3.7.3",
     "unocss": "catalog:development"
   }
