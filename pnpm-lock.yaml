@@ -248,8 +248,8 @@ importers:
         specifier: 2.1.1
         version: 2.1.1(crossws@0.4.17)
       image-size:
-        specifier: 2.3.0
-        version: 2.3.0
+        specifier: 2.4.0
+        version: 2.4.0
       microinvoice:
         specifier: 2.0.3
         version: 2.0.3
@@ -3507,8 +3507,8 @@ packages:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==, tarball: https://registry.npmjs.org/ignore/-/ignore-7.0.17.tgz}
     engines: {node: '>= 4'}
 
-  image-size@2.3.0:
-    resolution: {integrity: sha512-OirTT5/ya5cES3zMK1MHMIZMI+ibRSbLLoggn6dKJxdGI257GjXjmTz2+a5DzCSXrItGJuJb9H4pWYVMtUQ5JQ==, tarball: https://registry.npmjs.org/image-size/-/image-size-2.3.0.tgz}
+  image-size@2.4.0:
+    resolution: {integrity: sha512-eGePLgMFrKqI7uDdbn961p+yrb1UbpU2pB/918H+FEhUc9Vtsh59x7hfBN+oa0rpxeTo3tiNOmR5O47AWbWwTw==, tarball: https://registry.npmjs.org/image-size/-/image-size-2.4.0.tgz}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -8919,7 +8919,7 @@ snapshots:
 
   ignore@7.0.17: {}
 
-  image-size@2.3.0: {}
+  image-size@2.4.0: {}
 
   import-meta-resolve@4.2.0: {}
 
