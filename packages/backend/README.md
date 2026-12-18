@@ -74,6 +74,14 @@ monorepo nature of our structure. An shortcut for copy/paste:
     When running the container, mount the `seeds` folder at `/app/packages/backend/seeds` and the
     `data` folder at `/app/packages/backend/data`.
 
+    The Prisma client is generated when the image is built, so the container can run with a read-only
+    root filesystem (`read_only: true`) and as an unprivileged user (e.g. `user: 100:100`):
+    - The `data` folder must be writable by that user (e.g. `chown 100:100` on the host).
+    - The `seeds` folder can be mounted read-only.
+    - SQLite writes its temporary files to the `data` folder (`SQLITE_TMPDIR`), not to `/tmp`.
+      Leave enough free space there: `VACUUM`, which runs on every start, can temporarily need up to
+      twice the size of the database.
+
 The rest of the files are for `pnpm`, `eslint`, `TypeScript` or other utilities and are not relevant
 for the context of this application.
 
