@@ -35,7 +35,7 @@
     "@astrolib/seo": "1.0.0-beta.8",
     "@caise2027-website/configs": "workspace:*",
     "@caise2027-website/shared": "workspace:*",
-    "@iconify/json": "2.2.569",
+    "@iconify/json": "2.2.571",
     "@playform/compress": "0.2.6",
     "@types/three": "0.187.0",
     "@unocss/astro": "catalog:development",
