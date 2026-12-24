@@ -32,8 +32,8 @@
     "h3": "2.1.1",
     "image-size": "2.3.0",
     "microinvoice": "2.0.3",
-    "nodemailer": "10.6.7",
-    "prisma": "7.10.1",
+    "nodemailer": "11.1.0",
+    "prisma": "8.0.1",
     "srvx": "1.0.10"
   }
 }
